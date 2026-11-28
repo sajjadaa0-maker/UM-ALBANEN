@@ -3,354 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>محاكي انكسار العين التفاعلي</title>
+<title>محاكي انكسار العين</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  background-color: #f8fafc;
-  color: #1e293b;
-  margin: 0;
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-h1 {
-  font-size: 1.45rem;
-  margin: 0 0 18px 0;
-  color: #0284c7;
-  text-align: center;
-}
-.container {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
-  max-width: 1120px;
-  width: 100%;
-}
-@media (min-width: 850px) {
-  .container { grid-template-columns: 1.4fr 1fr; }
-}
-.card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 16px;
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-}
-canvas {
-  width: 100%;
-  height: auto;
-  display: block;
-  background: #ffffff;
-  border-radius: 8px;
-}
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-around;
-  gap: 10px;
-  margin-top: 10px;
-  padding: 10px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 0.9rem;
-}
-.eye-status-box {
-  margin-top: 10px;
-  padding: 12px 16px;
-  background: #f0f9ff;
-  border: 1px solid #bae6fd;
-  border-radius: 10px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-.eye-status-title {
-  font-weight: 700;
-  color: #0369a1;
-  font-size: 0.95rem;
-}
-.eye-status-val {
-  font-weight: 700;
-  color: #0f172a;
-  font-size: 0.98rem;
-  direction: ltr;
-  background: #ffffff;
-  padding: 4px 12px;
-  border-radius: 8px;
-  border: 1px solid #e0f2fe;
-}
-.section {
-  border-bottom: 1px solid #e2e8f0;
-  padding-bottom: 12px;
-  margin-bottom: 14px;
-}
-.section:last-of-type {
-  border-bottom: none;
-  margin-bottom: 8px;
-}
-.section-title {
-  font-weight: 700;
-  color: #0f172a;
-  margin-bottom: 10px;
-}
-.row {
-  margin-bottom: 10px;
-}
-.row-top {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.88rem;
-  color: #475569;
-  margin-bottom: 4px;
-}
-.val {
-  color: #0284c7;
-  font-weight: 700;
-  direction: ltr;
-}
-input[type="range"] {
-  width: 100%;
-  accent-color: #0284c7;
-  cursor: pointer;
-}
-.axis-wrap {
-  display: none;
-  background: #f0f9ff;
-  border: 1px solid #bae6fd;
-  border-radius: 8px;
-  padding: 8px 10px;
-  margin-bottom: 10px;
-}
-button {
-  width: 100%;
-  background: #0284c7;
-  color: #ffffff;
-  border: none;
-  border-radius: 10px;
-  padding: 12px;
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-button:hover { background: #0369a1; }
-#errBox {
-  display: none;
-  color: #b91c1c;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  padding: 8px;
-  border-radius: 8px;
-  margin-top: 8px;
-  font-size: 0.85rem;
-}
+*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#f8fafc;color:#1e293b;margin:0;padding:16px}h1{text-align:center;color:#0284c7;font-size:1.4rem;margin:0 0 16px}.grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr;gap:16px}@media(min-width:850px){.grid{grid-template-columns:1.35fr 1fr}}.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;box-shadow:0 3px 12px rgba(15,23,42,.05)}canvas{width:100%;height:auto;display:block;background:#fff}.bar{display:flex;flex-wrap:wrap;justify-content:space-around;gap:8px;margin-top:10px;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;font-weight:700;font-size:.9rem}.rx{margin-top:10px;padding:12px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;display:flex;justify-content:space-between;align-items:center;font-weight:700}.rx span:last-child{background:#fff;padding:4px 10px;border-radius:8px;direction:ltr}.sec{border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px}.sec:last-of-type{border-bottom:none}.sec-t{font-weight:700;margin-bottom:10px}.row{margin-bottom:10px}.top{display:flex;justify-content:space-between;font-size:.88rem;color:#475569;margin-bottom:4px}.val{color:#0284c7;font-weight:700;direction:ltr}input[type=range]{width:100%;accent-color:#0284c7;cursor:pointer}.ax{display:none;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:8px;margin-bottom:10px}button{width:100%;background:#0284c7;color:#fff;border:0;border-radius:10px;padding:12px;font-weight:700;cursor:pointer}button:hover{background:#0369a1}
 </style>
 </head>
 <body>
-
 <h1>محاكي انكسار العين التفاعلي وتصحيح الإبصار</h1>
-
-<div class="container">
-  <div class="card">
-    <canvas id="eyeCanvas" width="660" height="400"></canvas>
-
-    <div class="legend">
-      <div id="m1Text" style="color:#0284c7;">● المحور الأول (180°): 0.00 D</div>
-      <div id="m2Text" style="color:#e11d48;">● المحور الثاني (90°): 0.00 D</div>
-    </div>
-
-    <div class="eye-status-box">
-      <span class="eye-status-title" id="eyeConditionLabel">درجة العين الحالية (إبصار سوي):</span>
-      <span class="eye-status-val" id="currentEyeRx">0.00 D</span>
-    </div>
-
-    <div id="errBox"></div>
-  </div>
-
-  <div class="card">
-    <div class="section">
-      <div class="section-title">1. حالة العين (خطأ الانكسار والتكيف)</div>
-
-      <div class="row">
-        <div class="row-top">
-          <span>الدرجة الكروية للعين (قصر - / بعد +):</span>
-          <span class="val" id="eyeSphOut">0.00 D</span>
-        </div>
-        <input type="range" id="eyeSph" min="-8" max="8" step="0.25" value="0">
-      </div>
-
-      <div class="row">
-        <div class="row-top">
-          <span>الاستكماتزم في العين (Cylinder):</span>
-          <span class="val" id="eyeCylOut">0.00 D</span>
-        </div>
-        <input type="range" id="eyeCyl" min="-6" max="6" step="0.25" value="0">
-      </div>
-
-      <div class="axis-wrap" id="eyeAxisWrap">
-        <div class="row-top">
-          <span>محور استكماتزم العين (Axis):</span>
-          <span class="val" id="eyeAxisOut">180°</span>
-        </div>
-        <input type="range" id="eyeAxis" min="0" max="180" step="5" value="180">
-      </div>
-
-      <div class="row">
-        <div class="row-top">
-          <span>درجة التكيف (Accommodation):</span>
-          <span class="val" id="accommOut">+0.00 D</span>
-        </div>
-        <input type="range" id="accomm" min="0" max="8" step="0.25" value="0">
-      </div>
-    </div>
-
-    <div class="section">
-      <div class="section-title">2. العدسة التصحيحية (Trial Lens)</div>
-
-      <div class="row">
-        <div class="row-top">
-          <span>قوة العدسة الكروية (Sphere):</span>
-          <span class="val" id="lensSphOut">0.00 D</span>
-        </div>
-        <input type="range" id="lensSph" min="-8" max="8" step="0.25" value="0">
-      </div>
-
-      <div class="row">
-        <div class="row-top">
-          <span>قوة عدسة الاستكماتزم (Cylinder):</span>
-          <span class="val" id="lensCylOut">0.00 D</span>
-        </div>
-        <input type="range" id="lensCyl" min="-6" max="6" step="0.25" value="0">
-      </div>
-
-      <div class="axis-wrap" id="lensAxisWrap">
-        <div class="row-top">
-          <span>محور عدسة الاستكماتزم (Axis):</span>
-          <span class="val" id="lensAxisOut">180°</span>
-        </div>
-        <input type="range" id="lensAxis" min="0" max="180" step="5" value="180">
-      </div>
-    </div>
-
-    <button type="button" id="resetBtn">إعادة ضبط (عين سليمة Emmetropia)</button>
-  </div>
+<div class="grid">
+<div class="card">
+<canvas id="cv" width="660" height="390"></canvas>
+<div class="bar">
+<div id="m1" style="color:#0284c7">● المحور الأول (180°): 0.00 D</div>
+<div id="m2" style="color:#e11d48">● المحور الثاني (90°): 0.00 D</div>
 </div>
-
+<div class="rx"><span id="rxLbl">درجة العين الحالية (إبصار سوي):</span><span id="rxVal">0.00 DS</span></div>
+</div>
+<div class="card">
+<div class="sec">
+<div class="sec-t">1. حالة العين (خطأ الانكسار والتكيف)</div>
+<div class="row"><div class="top"><span>الدرجة الكروية للعين (قصر - / بعد +):</span><span class="val" id="oES">0.00 D</span></div><input id="eS" type="range" min="-8" max="8" step="0.25" value="0"></div>
+<div class="row"><div class="top"><span>الاستكماتزم في العين (Cylinder):</span><span class="val" id="oEC">0.00 D</span></div><input id="eC" type="range" min="-6" max="6" step="0.25" value="0"></div>
+<div class="ax" id="bEA"><div class="top"><span>محور استكماتزم العين (Axis):</span><span class="val" id="oEA">180°</span></div><input id="eA" type="range" min="0" max="180" step="5" value="180"></div>
+<div class="row"><div class="top"><span>درجة التكيف (Accommodation):</span><span class="val" id="oAC">+0.00 D</span></div><input id="aC" type="range" min="0" max="8" step="0.25" value="0"></div>
+</div>
+<div class="sec">
+<div class="sec-t">2. العدسة التصحيحية (Trial Lens)</div>
+<div class="row"><div class="top"><span>قوة العدسة الكروية (Sphere):</span><span class="val" id="oLS">0.00 D</span></div><input id="lS" type="range" min="-8" max="8" step="0.25" value="0"></div>
+<div class="row"><div class="top"><span>قوة عدسة الاستكماتزم (Cylinder):</span><span class="val" id="oLC">0.00 D</span></div><input id="lC" type="range" min="-6" max="6" step="0.25" value="0"></div>
+<div class="ax" id="bLA"><div class="top"><span>محور عدسة الاستكماتزم (Axis):</span><span class="val" id="oLA">180°</span></div><input id="lA" type="range" min="0" max="180" step="5" value="180"></div>
+</div>
+<button id="rst" type="button">إعادة ضبط (عين سليمة Emmetropia)</button>
+</div>
+</div>
 <script>
-(function() {
-  var canvas = document.getElementById("eyeCanvas");
-  var ctx = canvas ? canvas.getContext("2d") : null;
-  var errBox = document.getElementById("errBox");
-
-  function fmt(n) {
-    var v = parseFloat(n) || 0;
-    return (v > 0 ? "+" : "") + v.toFixed(2) + " D";
-  }
-
-  function fmtNum(n) {
-    var v = parseFloat(n) || 0;
-    return (v > 0 ? "+" : "") + v.toFixed(2);
-  }
-
-  function meridianPower(angleDeg, sph, cyl, axisDeg) {
-    var rad = ((angleDeg - axisDeg) * Math.PI) / 180;
-    var s = Math.sin(rad);
-    return sph + cyl * s * s;
-  }
-
-  function drawTrialLens(x, cy, power) {
-    var h = 74;
-    ctx.beginPath();
-    if (power >= 0) {
-      var bulge = Math.min(18, 5 + Math.abs(power) * 1.8);
-      ctx.moveTo(x, cy - h);
-      ctx.quadraticCurveTo(x + bulge, cy, x, cy + h);
-      ctx.quadraticCurveTo(x - bulge, cy, x, cy - h);
-    } else {
-      var mid = 2.5;
-      var edge = Math.min(20, 6 + Math.abs(power) * 1.7);
-      ctx.moveTo(x - edge, cy - h);
-      ctx.lineTo(x + edge, cy - h);
-      ctx.quadraticCurveTo(x + mid, cy, x + edge, cy + h);
-      ctx.lineTo(x - edge, cy + h);
-      ctx.quadraticCurveTo(x - mid, cy, x - edge, cy - h);
-    }
-    ctx.closePath();
-    ctx.fillStyle = "rgba(2, 132, 199, 0.14)";
-    ctx.fill();
-    ctx.strokeStyle = "#0369a1";
-    ctx.lineWidth = 2.2;
-    ctx.stroke();
-  }
-
-  function drawAnatomicalEye(globeCx, cy, globeR, corneaCx, corneaR, accomm) {
-    var outerR = globeR + 8;
-    var startAngle = Math.PI * 0.77;
-    var endAngle = Math.PI * 1.23;
-
-    ctx.beginPath();
-    ctx.arc(globeCx, cy, globeR, endAngle, startAngle, false);
-    ctx.arc(corneaCx, cy, corneaR, Math.PI * 0.68, Math.PI * 1.32, false);
-    ctx.closePath();
-    ctx.fillStyle = "#f8fafc";
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.arc(corneaCx, cy, corneaR + 7, Math.PI * 0.67, Math.PI * 1.33, false);
-    ctx.strokeStyle = "#94a3b8";
-    ctx.lineWidth = 2.2;
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.arc(corneaCx, cy, corneaR, Math.PI * 0.68, Math.PI * 1.32, false);
-    ctx.strokeStyle = "#0284c7";
-    ctx.lineWidth = 2.5;
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.arc(globeCx, cy, outerR, endAngle, startAngle, false);
-    ctx.strokeStyle = "#64748b";
-    ctx.lineWidth = 2.2;
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.arc(globeCx, cy, globeR, endAngle, startAngle, false);
-    ctx.strokeStyle = "#94a3b8";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.arc(globeCx, cy, globeR - 1.5, -Math.PI * 0.28, Math.PI * 0.28, false);
-    ctx.strokeStyle = "#f59e0b";
-    ctx.lineWidth = 4.5;
-    ctx.stroke();
-
-    var limbusX = globeCx + Math.cos(startAngle) * globeR;
-    var limbusTopY = cy - Math.sin(startAngle) * globeR;
-    var limbusBotY = cy + Math.sin(startAngle) * globeR;
-
-    var lensX = limbusX + 18;
-    var lensHalfH = 44;
-    var lensBulge = 15 + accomm * 1.6;
-
-    ctx.beginPath();
-    ctx.moveTo(limbusX, limbusTopY);
-    ctx.lineTo(limbusX + 26, limbusTopY + 12);
-    ctx.lineTo(limbusX + 14, limbusTopY + 26);
-    ctx.closePath();
-    ctx.fillStyle = "#fca5a5";
-    ctx.fill();
-    ctx.strokeStyle = "#e11d48";
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(limbusX, limbusBotY);
-    ctx.lineTo(limbusX + 26, limbusBotY - 12);
-    ctx.
+const $=id=>document.getElementById(id),ctx=$("cv").getContext("2d");
+const fD=n=>(n>0?"+":"")+Number(n).toFixed(2)+" D",fN=n=>(n>0?"+":"")+Number(n).toFixed(2);
+const pwr=(a,s,c,ax)=>s+c*Math.pow(Math.sin((a-ax)*Math.PI/180),2);
+function drawTrial(x,cy,p){
+const h=70;ctx.beginPath();
+if(p>=0){const b=Math.min(18,5+Math.abs(p)*1.7);ctx.moveTo(x,cy-h);ctx.quadraticCurveTo(x+b,cy,x,cy+h);ctx.quadraticCurveTo(x-b,cy,x,cy-h)}
+else{const m=2.5,e=Math.min(20,6+Math.abs(p)*1.6);ctx.moveTo(x-e,cy-h);ctx.lineTo(x+e,cy-h);ctx.quadraticCurveTo(x+m,cy,x+e,cy+h);ctx.lineTo(x-e,cy+h);ctx.quadraticCurveTo(x-m,cy,x-e,cy-h)}
+ctx.closePath();ctx.fillStyle="rgba(2,132,199,.14)";ctx.fill();ctx.strokeStyle="#0369a1";ctx.lineWidth=2.2;ctx.stroke();
+}
+function drawEye(gx,cy,gr,ccx,cr,acc){
+const a1=Math.PI*.77,a2=Math.PI*1.23;
+ctx.beginPath();ctx.arc(gx,cy,gr,a2,a1,false);ctx.arc(ccx,cy,cr,Math.PI*.68,Math.PI*1.32,false);ctx.closePath();ctx.fillStyle="#f8fafc";ctx.fill();
+ctx.beginPath();ctx.arc(ccx,cy,cr+7,Math.PI*.67,Math.PI*1.33,false);ctx.strokeStyle="#94a3b8";ctx.lineWidth=2;ctx.stroke();
+ctx.beginPath();ctx.arc(ccx,cy,cr,Math.PI*.68,Math.PI*1.32,false);ctx.strokeStyle="#0284c7";ctx.lineWidth=2.5;ctx.stroke();
+ctx.beginPath();ctx.arc(gx,cy,gr+7,a2,a1,false);ctx.strokeStyle="#64748b";ctx.lineWidth=2;ctx.stroke();
+ctx.beginPath();ctx.arc(gx,cy,gr,a2,a1,false);ctx.strokeStyle="#94a3b8";ctx.lineWidth=2;ctx.stroke();
+ctx.beginPath();ctx.arc(gx,cy,gr-1.5,-Math.PI*.28,Math.PI*.28,false);ctx.strokeStyle="#f59e0b";ctx.lineWidth=4.5;ctx.stroke();
+const lx=gx+Math.cos(a1)*gr,ty=cy-Math.sin(a1)*gr,by=cy+Math.sin(a1)*gr,lenX=lx+18,lh=42,bulge=14+acc*1.5;
+ctx.fillStyle="#fca5a5";ctx.strokeStyle="#e11d48";ctx.lineWidth=1.5;
+ctx.beginPath();ctx.moveTo(lx,ty);ctx.lineTo(lx+24,ty+11);ctx.lineTo(lx+13,ty+24);ctx.closePath();ctx.fill();ctx.stroke();
+ctx.beginPath();ctx.moveTo(lx,by);ctx.lineTo(lx+24,by-11);ctx.lineTo(lx+13,by-24);ctx.closePath();ctx.fill();ctx.stroke();
+ctx.strokeStyle="#94a3b8";ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(lx+15,ty+20);ctx.lineTo(lenX,cy-lh+2);ctx.moveTo(lx+15,by-20);ctx.lineTo(lenX,cy+lh-2);ctx.stroke();
+ctx.beginPath();ctx.moveTo(lenX,cy-lh);ctx.quadraticCurveTo(lenX+bulge,cy,lenX,cy+lh);ctx.quadraticCurveTo(lenX-bulge*.85,cy,lenX,cy-lh);ctx.closePath();ctx.fillStyle="rgba(186,230,253,.55)";ctx.fill();ctx.strokeStyle="#0284c7";ctx.lineWidth=2;ctx.stroke();
+ctx.beginPath();ctx.moveTo(lx,ty);ctx.lineTo(lx+2,cy-36);ctx.moveTo(lx,by);ctx.lineTo(lx+2,cy+36);ctx.strokeStyle="#475569";ctx.lineWidth=5;ctx.lineCap="round";ctx.stroke();ctx.lineCap="butt";
+return{cFront:ccx-cr,lX:lenX};
+}
+function render(){
+const eS=+$("eS").value,eC=+$("eC").value,eA=+$("eA").value,aC=+$("aC").value,lS=+$("lS").value,lC=+$("lC").value,lA=+$("lA").value;
+$("bEA").style.display=eC!==0?"block":"none";$("bLA").style.display=lC!==0?"block":"none";
+$("oES").textContent=fD(eS);$("oEC").textContent=fD(eC);$("oEA").textContent=eA+"°";$("oAC").textContent=fD(aC);
+$("oLS").textContent=fD(lS);$("oLC").textContent=fD(lC);$("oLA").textContent=lA+"°";
+const m1A=eA,m2A=eA+90>180?eA-90:eA+90;
+$("m1").textContent=`● المحور الأول (${m1A}°): ${fD(pwr(m1A,eS,eC,eA))}`;
+$("m2").textContent=`● المحور الثاني (${m2A}°): ${fD(pwr(m2A,eS,eC,eA))}`;
+const cond=eC!==0?"استكماتزم":eS<0?"قصر نظر":eS>0?"بعد نظر":"إبصار سوي";
+$("rxLbl").textContent=`درجة العين الحالية (${cond}):`;
+$("rxVal").textContent=eC!==0?`${fN(eS)} / ${fN(eC)} × ${eA}°`:`${fN(eS)} DS`;
+ctx.clearRect(0,0,660,390);const cy=195,tX=135,gx=395,gr=126,ccx=295,cr=74,retX=gx+gr-1.5;
+ctx.save();ctx.strokeStyle="#cbd5e1";ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(20,cy);ctx.lineTo(640,cy);ctx.stroke();ctx.restore();
+const info=drawEye(gx,cy,gr,ccx,cr,aC),hasL=lS!==0||lC!==0;
+if(hasL)drawTrial(tX,cy,lS+lC/2);
+[{a:m1A,col:"#0284c7",off:0},{a:m2A,col:"#e11d48",off:2}].forEach(it=>{
+const focX=retX-((-pwr(it.a,eS,eC,eA))+aC+pwr(it.a,lS,lC,lA))*16,h0=30,h1=hasL?Math.max(12,Math.min(44,h0-pwr(it.a,lS,lC,lA)*1.5)):h0,h2=h1*.85;
+ctx.beginPath();ctx.strokeStyle=it.col;ctx.lineWidth=2.2;
+ctx.moveTo(20,cy-h0+it.off);ctx.lineTo(tX,cy-h0+it.off);ctx.lineTo(info.cFront+8,cy-h1+it.off);ctx.lineTo(info.lX,cy-h2+it.off);ctx.lineTo(focX,cy);
+ctx.moveTo(20,cy+h0-it.off);ctx.lineTo(tX,cy+h0-it.off);ctx.lineTo(info.cFront+8,cy+h1-it.off);ctx.lineTo(info.lX,cy+h2-it.off);ctx.lineTo(focX,cy);
+ctx.stroke();ctx.beginPath();ctx.arc(focX,cy,4.5,0,Math.PI*2);ctx.fillStyle=it.col;ctx.fill();
+});
+ctx.fillStyle="#334155";ctx.font="bold 12px sans-serif";
+ctx.fillText("العدسة التصحيحية",tX-44,cy-86);ctx.fillText("القرنية",info.cFront-10,cy-86);ctx.fillText("العدسة",info.lX-16,cy-92);ctx.fillText("الشبكية",retX+14,cy-72);
+}
+["eS","eC","eA","aC","lS","lC","lA"].forEach(id=>$(id).addEventListener("input",render));
+$("rst").addEventListener("click",()=>{["eS","eC","aC","lS","lC"].forEach(id=>$(id).value=0);$("eA").value=180;$("lA").value=180;render()});
+render();
+</script>
+</body>
+</html>
