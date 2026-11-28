@@ -1,382 +1,444 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>محاكي انكسار العين التفاعلي</title>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-        body {
-            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-            background-color: #f8fafc;
-            color: #1e293b;
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        h1 {
-            font-size: 1.5rem;
-            margin: 0 0 20px 0;
-            color: #0284c7;
-            font-weight: 700;
-            text-align: center;
-        }
-        .container {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-            max-width: 1120px;
-            width: 100%;
-        }
-        @media (min-width: 850px) {
-            .container {
-                grid-template-columns: 1.4fr 1fr;
-            }
-        }
-        .canvas-card {
-            background-color: #ffffff;
-            border-radius: 16px;
-            border: 1px solid #e2e8f0;
-            padding: 16px;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        canvas {
-            background-color: #ffffff;
-            border-radius: 10px;
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-        .legend {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-around;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin-top: 12px;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            padding: 10px 14px;
-            border-radius: 10px;
-        }
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .controls {
-            background-color: #ffffff;
-            padding: 20px;
-            border-radius: 16px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-        .section {
-            border-bottom: 1px solid #e2e8f0;
-            padding-bottom: 14px;
-        }
-        .section:last-of-type {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-        .section-title {
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 12px;
-            font-size: 1rem;
-        }
-        .control-group {
-            display: flex;
-            flex-direction: column;
-            margin-bottom: 10px;
-        }
-        .control-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.88rem;
-            font-weight: 500;
-            color: #475569;
-            margin-bottom: 4px;
-        }
-        .val {
-            color: #0284c7;
-            font-weight: 700;
-            direction: ltr;
-        }
-        input[type="range"] {
-            width: 100%;
-            cursor: pointer;
-            accent-color: #0284c7;
-        }
-        .axis-box {
-            display: none;
-            background-color: #f0f9ff;
-            border: 1px solid #bae6fd;
-            border-radius: 8px;
-            padding: 8px 12px;
-            margin-top: 4px;
-            margin-bottom: 10px;
-        }
-        .axis-box.visible {
-            display: block;
-        }
-        button {
-            background-color: #0284c7;
-            color: #ffffff;
-            border: none;
-            padding: 12px;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: background-color 0.2s;
-        }
-        button:hover {
-            background-color: #0369a1;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محاكي انكسار العين التفاعلي</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+  margin: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+h1 {
+  font-size: 1.45rem;
+  margin: 0 0 18px 0;
+  color: #0284c7;
+  text-align: center;
+}
+.container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  max-width: 1120px;
+  width: 100%;
+}
+@media (min-width: 850px) {
+  .container { grid-template-columns: 1.4fr 1fr; }
+}
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #ffffff;
+  border-radius: 8px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.section {
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+.section:last-of-type {
+  border-bottom: none;
+  margin-bottom: 8px;
+}
+.section-title {
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+.row {
+  margin-bottom: 10px;
+}
+.row-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  color: #475569;
+  margin-bottom: 4px;
+}
+.val {
+  color: #0284c7;
+  font-weight: 700;
+  direction: ltr;
+}
+input[type="range"] {
+  width: 100%;
+  accent-color: #0284c7;
+  cursor: pointer;
+}
+.axis-wrap {
+  display: none;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+}
+button {
+  width: 100%;
+  background: #0284c7;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { background: #0369a1; }
+#errBox {
+  display: none;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 8px;
+  border-radius: 8px;
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+</style>
 </head>
 <body>
 
-    <h1>محاكي انكسار العين المختزلة وتصحيح الإبصار</h1>
+<h1>محاكي انكسار العين المختزلة وتصحيح الإبصار</h1>
 
-    <div class="container">
-        <div class="canvas-card">
-            <canvas id="eyeCanvas" width="650" height="390"></canvas>
-            <div class="legend">
-                <div class="legend-item" style="color: #0284c7;">
-                    <span>●</span>
-                    <span id="meridian1Label">المحور الأول (180°): 0.00 D</span>
-                </div>
-                <div class="legend-item" style="color: #e11d48;">
-                    <span>●</span>
-                    <span id="meridian2Label">المحور الثاني (90°): 0.00 D</span>
-                </div>
-            </div>
+<div class="container">
+  <div class="card">
+    <canvas id="eyeCanvas" width="650" height="390"></canvas>
+    <div class="legend">
+      <div id="m1Text" style="color:#0284c7;">● المحور الأول (180°): 0.00 D</div>
+      <div id="m2Text" style="color:#e11d48;">● المحور الثاني (90°): 0.00 D</div>
+    </div>
+    <div id="errBox"></div>
+  </div>
+
+  <div class="card">
+    <div class="section">
+      <div class="section-title">1. حالة العين (خطأ الانكسار والتكيف)</div>
+
+      <div class="row">
+        <div class="row-top">
+          <span>الدرجة الكروية للعين (قصر - / بعد +):</span>
+          <span class="val" id="eyeSphOut">0.00 D</span>
         </div>
+        <input type="range" id="eyeSph" min="-8" max="8" step="0.25" value="0">
+      </div>
 
-        <div class="controls">
-            <div class="section">
-                <div class="section-title">1. حالة العين (خطأ الانكسار والتكيف)</div>
-
-                <div class="control-group">
-                    <div class="control-header">
-                        <span>الدرجة الكروية للعين (قصر - / بعد +):</span>
-                        <span class="val" id="eyeSphVal">0.00 D</span>
-                    </div>
-                    <input type="range" id="eyeSph" min="-8" max="8" step="0.25" value="0">
-                </div>
-
-                <div class="control-group">
-                    <div class="control-header">
-                        <span>الاستكماتزم في العين (Cylinder):</span>
-                        <span class="val" id="eyeCylVal">0.00 D</span>
-                    </div>
-                    <input type="range" id="eyeCyl" min="-6" max="6" step="0.25" value="0">
-                </div>
-
-                <div class="axis-box" id="eyeAxisBox">
-                    <div class="control-header">
-                        <span>محور استكماتزم العين (Axis):</span>
-                        <span class="val" id="eyeAxisVal">180°</span>
-                    </div>
-                    <input type="range" id="eyeAxis" min="0" max="180" step="5" value="180">
-                </div>
-
-                <div class="control-group">
-                    <div class="control-header">
-                        <span>درجة التكيف (Accommodation):</span>
-                        <span class="val" id="accommVal">+0.00 D</span>
-                    </div>
-                    <input type="range" id="accomm" min="0" max="8" step="0.25" value="0">
-                </div>
-            </div>
-
-            <div class="section">
-                <div class="section-title">2. العدسة التصحيحية (Trial Lens)</div>
-
-                <div class="control-group">
-                    <div class="control-header">
-                        <span>قوة العدسة الكروية (Sphere):</span>
-                        <span class="val" id="lensSphVal">0.00 D</span>
-                    </div>
-                    <input type="range" id="lensSph" min="-8" max="8" step="0.25" value="0">
-                </div>
-
-                <div class="control-group">
-                    <div class="control-header">
-                        <span>قوة عدسة الاستكماتزم (Cylinder):</span>
-                        <span class="val" id="lensCylVal">0.00 D</span>
-                    </div>
-                    <input type="range" id="lensCyl" min="-6" max="6" step="0.25" value="0">
-                </div>
-
-                <div class="axis-box" id="lensAxisBox">
-                    <div class="control-header">
-                        <span>محور عدسة الاستكماتزم (Axis):</span>
-                        <span class="val" id="lensAxisVal">180°</span>
-                    </div>
-                    <input type="range" id="lensAxis" min="0" max="180" step="5" value="180">
-                </div>
-            </div>
-
-            <button type="button" onclick="resetAll()">إعادة ضبط (عين سليمة Emmetropia)</button>
+      <div class="row">
+        <div class="row-top">
+          <span>الاستكماتزم في العين (Cylinder):</span>
+          <span class="val" id="eyeCylOut">0.00 D</span>
         </div>
+        <input type="range" id="eyeCyl" min="-6" max="6" step="0.25" value="0">
+      </div>
+
+      <div class="axis-wrap" id="eyeAxisWrap">
+        <div class="row-top">
+          <span>محور استكماتزم العين (Axis):</span>
+          <span class="val" id="eyeAxisOut">180°</span>
+        </div>
+        <input type="range" id="eyeAxis" min="0" max="180" step="5" value="180">
+      </div>
+
+      <div class="row">
+        <div class="row-top">
+          <span>درجة التكيف (Accommodation):</span>
+          <span class="val" id="accommOut">+0.00 D</span>
+        </div>
+        <input type="range" id="accomm" min="0" max="8" step="0.25" value="0">
+      </div>
     </div>
 
-    <script>
-        const canvas = document.getElementById('eyeCanvas');
-        const ctx = canvas.getContext('2d');
+    <div class="section">
+      <div class="section-title">2. العدسة التصحيحية (Trial Lens)</div>
 
-        const inputIds = ['eyeSph', 'eyeCyl', 'eyeAxis', 'accomm', 'lensSph', 'lensCyl', 'lensAxis'];
-        inputIds.forEach(function (id) {
-            const el = document.getElementById(id);
-            if (el) {
-                el.addEventListener('input', draw);
-            }
-        });
+      <div class="row">
+        <div class="row-top">
+          <span>قوة العدسة الكروية (Sphere):</span>
+          <span class="val" id="lensSphOut">0.00 D</span>
+        </div>
+        <input type="range" id="lensSph" min="-8" max="8" step="0.25" value="0">
+      </div>
 
-        function formatDiopter(val) {
-            const num = parseFloat(val);
-            return (num > 0 ? '+' : '') + num.toFixed(2) + ' D';
+      <div class="row">
+        <div class="row-top">
+          <span>قوة عدسة الاستكماتزم (Cylinder):</span>
+          <span class="val" id="lensCylOut">0.00 D</span>
+        </div>
+        <input type="range" id="lensCyl" min="-6" max="6" step="0.25" value="0">
+      </div>
+
+      <div class="axis-wrap" id="lensAxisWrap">
+        <div class="row-top">
+          <span>محور عدسة الاستكماتزم (Axis):</span>
+          <span class="val" id="lensAxisOut">180°</span>
+        </div>
+        <input type="range" id="lensAxis" min="0" max="180" step="5" value="180">
+      </div>
+    </div>
+
+    <button type="button" id="resetBtn">إعادة ضبط (عين سليمة Emmetropia)</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  var canvas = document.getElementById("eyeCanvas");
+  var ctx = canvas ? canvas.getContext("2d") : null;
+  var errBox = document.getElementById("errBox");
+
+  function fmt(n) {
+    var v = parseFloat(n) || 0;
+    return (v > 0 ? "+" : "") + v.toFixed(2) + " D";
+  }
+
+  function meridianPower(angleDeg, sph, cyl, axisDeg) {
+    var rad = ((angleDeg - axisDeg) * Math.PI) / 180;
+    var s = Math.sin(rad);
+    return sph + cyl * s * s;
+  }
+
+  function drawLensShape(x, cy, power) {
+    var h = 76;
+    ctx.beginPath();
+    if (power >= 0) {
+      var bulge = Math.min(18, 4 + Math.abs(power) * 1.8);
+      ctx.moveTo(x, cy - h);
+      ctx.quadraticCurveTo(x + bulge, cy, x, cy + h);
+      ctx.quadraticCurveTo(x - bulge, cy, x, cy - h);
+    } else {
+      var mid = 2.5;
+      var edge = Math.min(20, 6 + Math.abs(power) * 1.7);
+      ctx.moveTo(x - edge, cy - h);
+      ctx.lineTo(x + edge, cy - h);
+      ctx.quadraticCurveTo(x + mid, cy, x + edge, cy + h);
+      ctx.lineTo(x - edge, cy + h);
+      ctx.quadraticCurveTo(x - mid, cy, x - edge, cy - h);
+    }
+    ctx.closePath();
+    ctx.fillStyle = "rgba(2, 132, 199, 0.14)";
+    ctx.fill();
+    ctx.strokeStyle = "#0369a1";
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+  }
+
+  function drawInternalLens(x, cy, accomm) {
+    var w = 10 + accomm * 1.4;
+    var h = 54;
+    ctx.beginPath();
+    ctx.moveTo(x, cy - h);
+    ctx.quadraticCurveTo(x + w, cy, x, cy + h);
+    ctx.quadraticCurveTo(x - w, cy, x, cy - h);
+    ctx.closePath();
+    ctx.fillStyle = "rgba(14, 165, 233, 0.16)";
+    ctx.fill();
+    ctx.strokeStyle = "#0284c7";
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+  }
+
+  function updateAll() {
+    try {
+      if (!ctx) return;
+
+      var eyeSph = parseFloat(document.getElementById("eyeSph").value) || 0;
+      var eyeCyl = parseFloat(document.getElementById("eyeCyl").value) || 0;
+      var eyeAxis = parseFloat(document.getElementById("eyeAxis").value) || 180;
+      var accomm = parseFloat(document.getElementById("accomm").value) || 0;
+
+      var lensSph = parseFloat(document.getElementById("lensSph").value) || 0;
+      var lensCyl = parseFloat(document.getElementById("lensCyl").value) || 0;
+      var lensAxis = parseFloat(document.getElementById("lensAxis").value) || 180;
+
+      document.getElementById("eyeAxisWrap").style.display = eyeCyl !== 0 ? "block" : "none";
+      document.getElementById("lensAxisWrap").style.display = lensCyl !== 0 ? "block" : "none";
+
+      document.getElementById("eyeSphOut").textContent = fmt(eyeSph);
+      document.getElementById("eyeCylOut").textContent = fmt(eyeCyl);
+      document.getElementById("eyeAxisOut").textContent = eyeAxis + "°";
+      document.getElementById("accommOut").textContent = fmt(accomm);
+
+      document.getElementById("lensSphOut").textContent = fmt(lensSph);
+      document.getElementById("lensCylOut").textContent = fmt(lensCyl);
+      document.getElementById("lensAxisOut").textContent = lensAxis + "°";
+
+      var m1Angle = eyeAxis;
+      var m2Angle = eyeAxis + 90 > 180 ? eyeAxis - 90 : eyeAxis + 90;
+
+      var m1Power = meridianPower(m1Angle, eyeSph, eyeCyl, eyeAxis);
+      var m2Power = meridianPower(m2Angle, eyeSph, eyeCyl, eyeAxis);
+
+      document.getElementById("m1Text").textContent = "● المحور الأول (" + m1Angle + "°): " + fmt(m1Power);
+      document.getElementById("m2Text").textContent = "● المحور الثاني (" + m2Angle + "°): " + fmt(m2Power);
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      var cy = canvas.height / 2;
+      var lensX = 155;
+      var corneaX = 255;
+      var retinaX = 515;
+      var radius = 130;
+
+      // المحور البصري
+      ctx.save();
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.moveTo(20, cy);
+      ctx.lineTo(630, cy);
+      ctx.stroke();
+      ctx.restore();
+
+      // كرة العين
+      ctx.beginPath();
+      ctx.arc(corneaX + radius, cy, radius, 0, Math.PI * 2);
+      ctx.fillStyle = "#f8fafc";
+      ctx.fill();
+      ctx.strokeStyle = "#64748b";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // القرنية
+      ctx.beginPath();
+      ctx.arc(corneaX + radius, cy, radius, Math.PI * 0.72, Math.PI * 1.28);
+      ctx.strokeStyle = "#0284c7";
+      ctx.lineWidth = 4.5;
+      ctx.stroke();
+
+      // الشبكية
+      ctx.beginPath();
+      ctx.arc(corneaX + radius, cy, radius, -Math.PI * 0.25, Math.PI * 0.25);
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 5;
+      ctx.stroke();
+
+      // العدسة الداخلية
+      drawInternalLens(corneaX + 45, cy, accomm);
+
+      // العدسة التصحيحية
+      var hasLens = (lensSph !== 0 || lensCyl !== 0);
+      if (hasLens) {
+        drawLensShape(lensX, cy, lensSph + lensCyl / 2);
+      }
+
+      // الأشعة
+      var raysInfo = [
+        { angle: m1Angle, color: "#0284c7", offset: 0 },
+        { angle: m2Angle, color: "#e11d48", offset: 2 }
+      ];
+
+      for (var i = 0; i < raysInfo.length; i++) {
+        var r = raysInfo[i];
+        var eErr = meridianPower(r.angle, eyeSph, eyeCyl, eyeAxis);
+        var lPwr = meridianPower(r.angle, lensSph, lensCyl, lensAxis);
+        var defocus = (-eErr) + accomm + lPwr;
+        var focalX = retinaX - defocus * 16;
+
+        var h0 = 50;
+        var h1 = hasLens ? (h0 - lPwr * 2.2) : h0;
+
+        ctx.beginPath();
+        ctx.strokeStyle = r.color;
+        ctx.lineWidth = 2.2;
+
+        // علوي
+        ctx.moveTo(20, cy - h0 + r.offset);
+        ctx.lineTo(lensX, cy - h0 + r.offset);
+        ctx.lineTo(corneaX + 15, cy - h1 + r.offset);
+        ctx.lineTo(focalX, cy);
+        if (focalX < retinaX && focalX !== (corneaX + 15)) {
+          var slopeTop = (cy - (cy - h1 + r.offset)) / (focalX - (corneaX + 15));
+          ctx.lineTo(retinaX, cy + slopeTop * (retinaX - focalX));
         }
 
-        function resetAll() {
-            document.getElementById('eyeSph').value = 0;
-            document.getElementById('eyeCyl').value = 0;
-            document.getElementById('eyeAxis').value = 180;
-            document.getElementById('accomm').value = 0;
-            document.getElementById('lensSph').value = 0;
-            document.getElementById('lensCyl').value = 0;
-            document.getElementById('lensAxis').value = 180;
-            draw();
+        // سفلي
+        ctx.moveTo(20, cy + h0 - r.offset);
+        ctx.lineTo(lensX, cy + h0 - r.offset);
+        ctx.lineTo(corneaX + 15, cy + h1 - r.offset);
+        ctx.lineTo(focalX, cy);
+        if (focalX < retinaX && focalX !== (corneaX + 15)) {
+          var slopeBot = (cy - (cy + h1 - r.offset)) / (focalX - (corneaX + 15));
+          ctx.lineTo(retinaX, cy + slopeBot * (retinaX - focalX));
         }
 
-        function getPowerAtMeridian(angleDeg, sph, cyl, axisDeg) {
-            const rad = ((angleDeg - axisDeg) * Math.PI) / 180;
-            return sph + cyl * Math.pow(Math.sin(rad), 2);
-        }
+        ctx.stroke();
 
-        function draw() {
-            const eyeSph = parseFloat(document.getElementById('eyeSph').value);
-            const eyeCyl = parseFloat(document.getElementById('eyeCyl').value);
-            const eyeAxis = parseFloat(document.getElementById('eyeAxis').value);
-            const accomm = parseFloat(document.getElementById('accomm').value);
+        ctx.beginPath();
+        ctx.arc(focalX, cy, 5, 0, Math.PI * 2);
+        ctx.fillStyle = r.color;
+        ctx.fill();
+      }
 
-            const lensSph = parseFloat(document.getElementById('lensSph').value);
-            const lensCyl = parseFloat(document.getElementById('lensCyl').value);
-            const lensAxis = parseFloat(document.getElementById('lensAxis').value);
+      // تسميات الرسم
+      ctx.fillStyle = "#334155";
+      ctx.font = "bold 13px sans-serif";
+      ctx.fillText("العدسة التصحيحية", lensX - 48, cy - 92);
+      ctx.fillText("القرنية", corneaX - 15, cy - 118);
+      ctx.fillText("الشبكية", retinaX + 12, cy - 88);
 
-            const eyeAxisBox = document.getElementById('eyeAxisBox');
-            if (eyeCyl !== 0) {
-                eyeAxisBox.classList.add('visible');
-            } else {
-                eyeAxisBox.classList.remove('visible');
-            }
+      errBox.style.display = "none";
+    } catch (e) {
+      if (errBox) {
+        errBox.style.display = "block";
+        errBox.textContent = "خطأ في الرسم: " + e.message;
+      }
+    }
+  }
 
-            const lensAxisBox = document.getElementById('lensAxisBox');
-            if (lensCyl !== 0) {
-                lensAxisBox.classList.add('visible');
-            } else {
-                lensAxisBox.classList.remove('visible');
-            }
+  var ids = ["eyeSph", "eyeCyl", "eyeAxis", "accomm", "lensSph", "lensCyl", "lensAxis"];
+  for (var j = 0; j < ids.length; j++) {
+    var el = document.getElementById(ids[j]);
+    if (el) {
+      el.addEventListener("input", updateAll);
+      el.addEventListener("change", updateAll);
+    }
+  }
 
-            document.getElementById('eyeSphVal').textContent = formatDiopter(eyeSph);
-            document.getElementById('eyeCylVal').textContent = formatDiopter(eyeCyl);
-            document.getElementById('eyeAxisVal').textContent = eyeAxis + '°';
-            document.getElementById('accommVal').textContent = formatDiopter(accomm);
+  var resetBtn = document.getElementById("resetBtn");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function() {
+      document.getElementById("eyeSph").value = 0;
+      document.getElementById("eyeCyl").value = 0;
+      document.getElementById("eyeAxis").value = 180;
+      document.getElementById("accomm").value = 0;
+      document.getElementById("lensSph").value = 0;
+      document.getElementById("lensCyl").value = 0;
+      document.getElementById("lensAxis").value = 180;
+      updateAll();
+    });
+  }
 
-            document.getElementById('lensSphVal').textContent = formatDiopter(lensSph);
-            document.getElementById('lensCylVal').textContent = formatDiopter(lensCyl);
-            document.getElementById('lensAxisVal').textContent = lensAxis + '°';
-
-            const m1Angle = eyeAxis;
-            const m2Angle = eyeAxis + 90 > 180 ? eyeAxis - 90 : eyeAxis + 90;
-
-            const m1EyePower = getPowerAtMeridian(m1Angle, eyeSph, eyeCyl, eyeAxis);
-            const m2EyePower = getPowerAtMeridian(m2Angle, eyeSph, eyeCyl, eyeAxis);
-
-            document.getElementById('meridian1Label').textContent =
-                'المحور الأول (' + m1Angle + '°): ' + formatDiopter(m1EyePower);
-            document.getElementById('meridian2Label').textContent =
-                'المحور الثاني (' + m2Angle + '°): ' + formatDiopter(m2EyePower);
-
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            const centerY = canvas.height / 2;
-            const lensX = 155;
-            const corneaX = 255;
-            const retinaX = 515;
-            const eyeRadius = 130;
-
-            // المحور البصري الرئيسي
-            ctx.strokeStyle = '#cbd5e1';
-            ctx.lineWidth = 1.5;
-            ctx.setLineDash([6, 6]);
-            ctx.beginPath();
-            ctx.moveTo(20, centerY);
-            ctx.lineTo(630, centerY);
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            // كرة العين المختزلة
-            ctx.fillStyle = '#f8fafc';
-            ctx.strokeStyle = '#64748b';
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.arc(corneaX + eyeRadius, centerY, eyeRadius, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            // القرنية
-            ctx.strokeStyle = '#0284c7';
-            ctx.lineWidth = 4.5;
-            ctx.beginPath();
-            ctx.arc(corneaX + eyeRadius, centerY, eyeRadius, Math.PI * 0.72, Math.PI * 1.28);
-            ctx.stroke();
-
-            // الشبكية
-            ctx.strokeStyle = '#f59e0b';
-            ctx.lineWidth = 5;
-            ctx.beginPath();
-            ctx.arc(corneaX + eyeRadius, centerY, eyeRadius, -Math.PI * 0.25, Math.PI * 0.25);
-            ctx.stroke();
-
-            // العدسة البلورية الداخلية (تتغير سماكتها مع التكيف)
-            const lensThickness = 12 + accomm * 1.5;
-            ctx.fillStyle = 'rgba(14, 165, 233, 0.16)';
-            ctx.strokeStyle = '#0284c7';
-            ctx.lineWidth = 1.8;
-            ctx.beginPath();
-            ctx.ellipse(corneaX + 45, centerY, lensThickness, 55, 0, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            // العدسة التصحيحية الخارجية (مقعرة أو محدبة)
-            const hasTrialLens = lensSph !== 0 || lensCyl !== 0;
-            if (hasTrialLens) {
-                const avgLensPower = lensSph + lensCyl / 2;
-                const h = 76;
-                ctx.fillStyle = 'rgba(2, 132, 199, 0.14)';
-                ctx.strokeStyle = '#0369a1';
-                ctx.lineWidth = 2.2;
-                ctx.beginPath();
-
-                if (avgLensPower >= 0) {
-                    const bulge = Math.min(18, 4 + Math.abs(avgLensPower) * 1.8);
-                    ctx.moveTo(lensX, centerY - h);
-                    ctx.quadraticCurveTo(lensX + bulge, centerY, lensX, centerY + h);
-                    ctx.quadraticCurveTo(lensX - bulge, center
+  updateAll();
+})();
+</script>
+</body>
+</html>
