@@ -3,40 +3,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>محاكي انكسار العين ثلاثي الأبعاد</title>
+<title>محاكي انكسار العين الاحترافي</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#1e293b;margin:0;padding:16px}
-h1{text-align:center;color:#0284c7;font-size:1.4rem;margin:0 0 16px}
-.grid{max-width:1120px;margin:auto;display:grid;grid-template-columns:1fr;gap:16px}
-@media(min-width:850px){.grid{grid-template-columns:1.35fr 1fr}}
-.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;box-shadow:0 3px 12px rgba(15,23,42,.05)}
-canvas{width:100%;height:auto;display:block;background:#fff;border-radius:10px;touch-action:none;cursor:grab}
-canvas:active{cursor:grabbing}
-.hint{margin-top:8px;font-size:.82rem;color:#64748b;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.mini-btn{width:auto;padding:5px 10px;font-size:.8rem;border-radius:8px;background:#e0f2fe;color:#0369a1;border:1px solid #bae6fd;font-weight:700;cursor:pointer}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#f8fafc;color:#1e293b;margin:0;padding:16px}
+h1{text-align:center;color:#0284c7;font-size:1.4rem;margin:0 0 16px;font-weight:700}
+.grid{max-width:1160px;margin:auto;display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:900px){.grid{grid-template-columns:1.4fr 1fr}}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;box-shadow:0 4px 16px rgba(15,23,42,.05)}
+.stage{position:relative;width:100%;height:390px;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;background:linear-gradient(180deg,#f8fafc 0%,#eef2f6 100%);touch-action:none}
+#threeLayer,#rayLayer{position:absolute;inset:0;width:100%;height:100%;display:block}
+#rayLayer{pointer-events:none}
+.cam-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.cam-btns{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:6px 11px;font-size:.8rem;font-weight:700;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#334155;cursor:pointer}
+.chip.active,.chip:hover{background:#e0f2fe;border-color:#0284c7;color:#0369a1}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-around;gap:8px;margin-top:10px;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;font-weight:700;font-size:.9rem}
-.rx{margin-top:10px;padding:12px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
-.rx span:last-child{background:#fff;padding:4px 10px;border-radius:8px;direction:ltr}
+.rx{margin-top:10px;padding:12px 14px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.rx span:first-child{color:#0369a1;font-size:.92rem}
+.rx span:last-child{background:#fff;padding:4px 10px;border-radius:8px;border:1px solid #e0f2fe;direction:ltr}
 .sec{border-bottom:1px solid #e2e8f0;padding-bottom:10px;margin-bottom:12px}
 .sec:last-of-type{border-bottom:none}
-.sec-t{font-weight:700;margin-bottom:10px}
+.sec-t{font-weight:700;margin-bottom:10px;color:#0f172a}
 .row{margin-bottom:10px}
 .top{display:flex;justify-content:space-between;font-size:.88rem;color:#475569;margin-bottom:4px}
 .val{color:#0284c7;font-weight:700;direction:ltr}
 input[type=range]{width:100%;accent-color:#0284c7;cursor:pointer}
-.ax{display:none;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:8px;margin-bottom:10px}
-.main-btn{width:100%;background:#0284c7;color:#fff;border:0;border-radius:10px;padding:12px;font-weight:700;cursor:pointer}
+.ax{display:none;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:8px 10px;margin-bottom:10px}
+.main-btn{width:100%;background:#0284c7;color:#fff;border:0;border-radius:10px;padding:12px;font-weight:700;font-size:.95rem;cursor:pointer}
+.main-btn:hover{background:#0369a1}
 </style>
 </head>
 <body>
-<h1>محاكي انكسار العين ثلاثي الأبعاد وتصحيح الإبصار</h1>
+<h1>محاكي انكسار العين الاحترافي وتصحيح الإبصار</h1>
 <div class="grid">
   <div class="card">
-    <canvas id="cv" width="660" height="400"></canvas>
-    <div class="hint">
-      <span>اسحب باللمس أو الماوس يميناً ويساراً لتحريك العين ثلاثية الأبعاد</span>
-      <button type="button" class="mini-btn" id="resetViewBtn">توسيط زاوية 3D</button>
+    <div class="stage" id="stage">
+      <canvas id="threeLayer"></canvas>
+      <canvas id="rayLayer"></canvas>
+    </div>
+    <div class="cam-bar">
+      <div class="cam-btns">
+        <button type="button" class="chip active" id="viewSide">مقطع جانبي</button>
+        <button type="button" class="chip" id="viewAngle">زاوية مائلة</button>
+        <button type="button" class="chip" id="viewLeft">إمالة لليسار</button>
+        <button type="button" class="chip" id="viewRight">إمالة لليمين</button>
+      </div>
+      <span style="font-size:.8rem;color:#64748b">اسحب للتحريك الحر</span>
     </div>
     <div class="bar">
       <div id="m1" style="color:#0284c7">● المحور الأول (180°): 0.00 D</div>
@@ -47,181 +60,259 @@ input[type=range]{width:100%;accent-color:#0284c7;cursor:pointer}
       <span id="rxVal">0.00 DS</span>
     </div>
   </div>
+
   <div class="card">
     <div class="sec">
       <div class="sec-t">1. حالة العين (خطأ الانكسار والتكيف)</div>
-      <div class="row"><div class="top"><span>الدرجة الكروية للعين (قصر - / بعد +):</span><span class="val" id="oES">0.00 D</span></div><input id="eS" type="range" min="-8" max="8" step="0.25" value="0"></div>
-      <div class="row"><div class="top"><span>الاستكماتزم في العين (Cylinder):</span><span class="val" id="oEC">0.00 D</span></div><input id="eC" type="range" min="-6" max="6" step="0.25" value="0"></div>
-      <div class="ax" id="bEA"><div class="top"><span>محور استكماتزم العين (Axis):</span><span class="val" id="oEA">180°</span></div><input id="eA" type="range" min="0" max="180" step="5" value="180"></div>
-      <div class="row"><div class="top"><span>درجة التكيف (Accommodation):</span><span class="val" id="oAC">+0.00 D</span></div><input id="aC" type="range" min="0" max="8" step="0.25" value="0"></div>
+      <div class="row">
+        <div class="top"><span>الدرجة الكروية للعين (قصر - / بعد +):</span><span class="val" id="oES">0.00 D</span></div>
+        <input id="eS" type="range" min="-8" max="8" step="0.25" value="0">
+      </div>
+      <div class="row">
+        <div class="top"><span>الاستكماتزم في العين (Cylinder):</span><span class="val" id="oEC">0.00 D</span></div>
+        <input id="eC" type="range" min="-6" max="6" step="0.25" value="0">
+      </div>
+      <div class="ax" id="bEA">
+        <div class="top"><span>محور استكماتزم العين (Axis):</span><span class="val" id="oEA">180°</span></div>
+        <input id="eA" type="range" min="0" max="180" step="5" value="180">
+      </div>
+      <div class="row">
+        <div class="top"><span>درجة التكيف (Accommodation):</span><span class="val" id="oAC">+0.00 D</span></div>
+        <input id="aC" type="range" min="0" max="8" step="0.25" value="0">
+      </div>
     </div>
+
     <div class="sec">
       <div class="sec-t">2. العدسة التصحيحية (Trial Lens)</div>
-      <div class="row"><div class="top"><span>قوة العدسة الكروية (Sphere):</span><span class="val" id="oLS">0.00 D</span></div><input id="lS" type="range" min="-8" max="8" step="0.25" value="0"></div>
-      <div class="row"><div class="top"><span>قوة عدسة الاستكماتزم (Cylinder):</span><span class="val" id="oLC">0.00 D</span></div><input id="lC" type="range" min="-6" max="6" step="0.25" value="0"></div>
-      <div class="ax" id="bLA"><div class="top"><span>محور عدسة الاستكماتزم (Axis):</span><span class="val" id="oLA">180°</span></div><input id="lA" type="range" min="0" max="180" step="5" value="180"></div>
+      <div class="row">
+        <div class="top"><span>قوة العدسة الكروية (Sphere):</span><span class="val" id="oLS">0.00 D</span></div>
+        <input id="lS" type="range" min="-8" max="8" step="0.25" value="0">
+      </div>
+      <div class="row">
+        <div class="top"><span>قوة عدسة الاستكماتزم (Cylinder):</span><span class="val" id="oLC">0.00 D</span></div>
+        <input id="lC" type="range" min="-6" max="6" step="0.25" value="0">
+      </div>
+      <div class="ax" id="bLA">
+        <div class="top"><span>محور عدسة الاستكماتزم (Axis):</span><span class="val" id="oLA">180°</span></div>
+        <input id="lA" type="range" min="0" max="180" step="5" value="180">
+      </div>
     </div>
+
     <button type="button" class="main-btn" id="rst">إعادة ضبط (عين سليمة Emmetropia)</button>
   </div>
 </div>
+
+<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 <script>
 (function(){
   const $=id=>document.getElementById(id);
-  const cv=$("cv"),ctx=cv.getContext("2d");
-  let yaw=0.28, pitch=0.14, dragging=false, lastX=0, lastY=0;
+  const stage=$("stage"), tCanvas=$("threeLayer"), rCanvas=$("rayLayer"), rCtx=rCanvas.getContext("2d");
 
   const fD=n=>(n>0?"+":"")+Number(n).toFixed(2)+" D";
   const fN=n=>(n>0?"+":"")+Number(n).toFixed(2);
   const pwr=(a,s,c,ax)=>s+c*Math.pow(Math.sin((a-ax)*Math.PI/180),2);
 
-  function proj(x,y,z,ox,oy){
-    const cy=Math.cos(yaw),sy=Math.sin(yaw);
-    const x1=x*cy+z*sy, z1=-x*sy+z*cy;
-    const cp=Math.cos(pitch),sp=Math.sin(pitch);
-    const y2=y*cp-z1*sp, z2=y*sp+z1*cp;
-    const sc=620/(620+z2);
-    return{x:ox+x1*sc,y:oy+y2*sc};
+  let rotY=0, rotX=0, dragging=false, lx=0, ly=0;
+  let scene, camera, renderer, eyeGroup, lensMesh, trialMesh;
+
+  function resizeCanvases(){
+    const w=stage.clientWidth||640, h=stage.clientHeight||390;
+    tCanvas.width=w; tCanvas.height=h;
+    rCanvas.width=w; rCanvas.height=h;
+    if(renderer){ renderer.setSize(w,h,false); }
+    if(camera){ camera.aspect=w/h; camera.updateProjectionMatrix(); }
   }
 
-  function drawSphere(r,ox,oy){
-    ctx.save();
-    ctx.strokeStyle="rgba(148,163,184,0.35)";
-    ctx.lineWidth=1.1;
-    for(let lat=-60;lat<=60;lat+=30){
-      const phi=lat*Math.PI/180,y=r*Math.sin(phi),rr=r*Math.cos(phi);
-      ctx.beginPath();
-      for(let lon=0;lon<=360;lon+=15){
-        const th=lon*Math.PI/180,p=proj(rr*Math.cos(th),y,rr*Math.sin(th),ox,oy);
-        lon===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);
-      }
-      ctx.closePath();ctx.stroke();
-    }
-    for(let lon=0;lon<360;lon+=45){
-      const th=lon*Math.PI/180;
-      ctx.beginPath();
-      for(let lat=-90;lat<=90;lat+=12){
-        const phi=lat*Math.PI/180,p=proj(r*Math.cos(phi)*Math.cos(th),r*Math.sin(phi),r*Math.cos(phi)*Math.sin(th),ox,oy);
-        lat===-90?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);
-      }
-      ctx.stroke();
-    }
-    ctx.strokeStyle="#64748b";ctx.lineWidth=2.4;ctx.beginPath();
-    for(let a=0;a<=360;a+=10){
-      const th=a*Math.PI/180,p=proj(r*Math.cos(th),0,r*Math.sin(th),ox,oy);
-      a===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);
-    }
-    ctx.closePath();ctx.stroke();
+  function initThree(){
+    if(!window.THREE) return;
+    scene=new THREE.Scene();
+    camera=new THREE.PerspectiveCamera(40,(stage.clientWidth||640)/(stage.clientHeight||390),0.1,100);
+    camera.position.set(0,0,7.2);
 
-    ctx.strokeStyle="#f59e0b";ctx.lineWidth=4.2;ctx.beginPath();
-    let s=false;
-    for(let a=130;a<=230;a+=6){
-      const th=a*Math.PI/180,p=proj(r*Math.cos(th),0,r*Math.sin(th),ox,oy);
-      !s?(ctx.moveTo(p.x,p.y),s=true):ctx.lineTo(p.x,p.y);
-    }
-    ctx.stroke();ctx.restore();
+    renderer=new THREE.WebGLRenderer({canvas:tCanvas,antialias:true,alpha:true});
+    renderer.setSize(stage.clientWidth||640,stage.clientHeight||390,false);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+
+    const amb=new THREE.AmbientLight(0xffffff,1.1);
+    const dir1=new THREE.DirectionalLight(0xffffff,1.2); dir1.position.set(4,6,8);
+    const dir2=new THREE.DirectionalLight(0xbae6fd,0.7); dir2.position.set(-5,-3,4);
+    scene.add(amb,dir1,dir2);
+
+    eyeGroup=new THREE.Group();
+    eyeGroup.position.set(1.15,0,0);
+    scene.add(eyeGroup);
+
+    // الصلبة (Sclera) بتجويف أمامي
+    const scleraGeo=new THREE.SphereGeometry(1.75,48,48,Math.PI*0.24,Math.PI*1.52);
+    const scleraMat=new THREE.MeshStandardMaterial({color:0xf1f5f9,roughness:0.35,metalness:0.05,side:THREE.DoubleSide});
+    const sclera=new THREE.Mesh(scleraGeo,scleraMat);
+    eyeGroup.add(sclera);
+
+    // الشبكية الداخلية الخلفية
+    const retGeo=new THREE.SphereGeometry(1.69,40,40,Math.PI*0.72,Math.PI*0.56);
+    const retMat=new THREE.MeshStandardMaterial({color:0xf59e0b,roughness:0.5,side:THREE.DoubleSide});
+    const retina=new THREE.Mesh(retGeo,retMat);
+    eyeGroup.add(retina);
+
+    // القرنية الأمامية الشفافة
+    const cornGeo=new THREE.SphereGeometry(1.15,36,24,0,Math.PI*2,0,Math.PI*0.42);
+    const cornMat=new THREE.MeshPhysicalMaterial({color:0x7dd3fc,transparent:true,opacity:0.35,roughness:0.1});
+    const cornea=new THREE.Mesh(cornGeo,cornMat);
+    cornea.rotation.z=-Math.PI/2;
+    cornea.position.set(1.18,0,0);
+    eyeGroup.add(cornea);
+
+    // القزحية والعضلات الهدبية حول العدسة
+    const irisGeo=new THREE.TorusGeometry(0.78,0.12,16,40);
+    const irisMat=new THREE.MeshStandardMaterial({color:0x0284c7,roughness:0.4});
+    const iris=new THREE.Mesh(irisGeo,irisMat);
+    iris.rotation.y=Math.PI/2;
+    iris.position.set(1.15,0,0);
+    eyeGroup.add(iris);
+
+    const muscleGeo=new THREE.TorusGeometry(0.95,0.1,14,36);
+    const muscleMat=new THREE.MeshStandardMaterial({color:0xe11d48,roughness:0.5});
+    const muscle=new THREE.Mesh(muscleGeo,muscleMat);
+    muscle.rotation.y=Math.PI/2;
+    muscle.position.set(1.08,0,0);
+    eyeGroup.add(muscle);
+
+    // العدسة البلورية الداخلية (تتغير سماكتها مع التكيف)
+    const lensGeo=new THREE.SphereGeometry(0.66,32,24);
+    lensGeo.scale(0.35,1,1);
+    const lensMat=new THREE.MeshPhysicalMaterial({color:0xbae6fd,transparent:true,opacity:0.78,roughness:0.15});
+    lensMesh=new THREE.Mesh(lensGeo,lensMat);
+    lensMesh.position.set(1.05,0,0);
+    eyeGroup.add(lensMesh);
+
+    // عدسة الفحص الخارجية
+    const trGeo=new THREE.CylinderGeometry(1.05,1.05,0.12,32);
+    trGeo.rotateZ(Math.PI/2);
+    const trMat=new THREE.MeshPhysicalMaterial({color:0x0369a1,transparent:true,opacity:0.35,roughness:0.1});
+    trialMesh=new THREE.Mesh(trGeo,trMat);
+    trialMesh.position.set(-1.75,0,0);
+    trialMesh.visible=false;
+    scene.add(trialMesh);
   }
 
-  function drawParts(r,acc,ox,oy){
-    const cbX=r*0.72, bulge=34, ringR=Math.sqrt(Math.max(1,r*r-cbX*cbX));
-    ctx.save();
-    ctx.strokeStyle="#0284c7";ctx.lineWidth=2.5;ctx.fillStyle="rgba(186,230,253,0.16)";
-    ctx.beginPath();
-    for(let a=0;a<=360;a+=15){
-      const th=a*Math.PI/180,y=ringR*Math.sin(th),z=ringR*Math.cos(th);
-      const rn=Math.min(1,Math.hypot(y,z)/ringR);
-      const p=proj(cbX+bulge*(1-rn*rn),y,z,ox,oy);
-      a===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);
-    }
-    ctx.closePath();ctx.fill();ctx.stroke();
+  function updateUI(){
+    const eS=+$("eS").value, eC=+$("eC").value, eA=+$("eA").value, aC=+$("aC").value;
+    const lS=+$("lS").value, lC=+$("lC").value, lA=+$("lA").value;
 
-    ctx.strokeStyle="#e11d48";ctx.lineWidth=2.4;ctx.beginPath();
-    for(let a=0;a<=360;a+=15){
-      const th=a*Math.PI/180,p=proj(cbX,ringR*Math.sin(th),ringR*Math.cos(th),ox,oy);
-      a===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);
-    }
-    ctx.closePath();ctx.stroke();
+    $("bEA").style.display=eC!==0?"block":"none";
+    $("bLA").style.display=lC!==0?"block":"none";
 
-    const lX=r*0.48,lR=42,ht=11+acc*1.4;
-    ctx.strokeStyle="#0369a1";ctx.lineWidth=2;ctx.fillStyle="rgba(125,211,252,0.42)";
-    ctx.beginPath();
-    for(let a=0;a<=360;a+=15){
-      const th=a*Math.PI/180,y=lR*Math.sin(th),z=lR*Math.cos(th);
-      const f=Math.max(0,1-(y*y+z*z)/(lR*lR));
-      const p=proj(lX+ht*f,y,z,ox,oy);
-      a===0?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y);
-    }
-    ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
-    return{cX:cbX+bulge,lX:lX};
-  }
+    $("oES").textContent=fD(eS); $("oEC").textContent=fD(eC); $("oEA").textContent=eA+"°"; $("oAC").textContent=fD(aC);
+    $("oLS").textContent=fD(lS); $("oLC").textContent=fD(lC); $("oLA").textContent=lA+"°";
 
-  function drawTrial(x3,pw,ox,oy){
-    const h=66;
-    const t=proj(x3,-h,0,ox,oy),b=proj(x3,h,0,ox,oy);
-    ctx.save();ctx.strokeStyle="#0369a1";ctx.lineWidth=2.2;ctx.fillStyle="rgba(2,132,199,0.14)";
-    ctx.beginPath();
-    if(pw>=0){
-      const bd=Math.min(16,4+Math.abs(pw)*1.5);
-      const re=proj(x3+bd,0,0,ox,oy),le=proj(x3-bd,0,0,ox,oy);
-      ctx.moveTo(t.x,t.y);ctx.quadraticCurveTo(re.x,re.y,b.x,b.y);ctx.quadraticCurveTo(le.x,le.y,t.x,t.y);
-    }else{
-      const m=2.5,e=Math.min(18,5+Math.abs(pw)*1.5);
-      const tl=proj(x3-e,-h,0,ox,oy),tr=proj(x3+e,-h,0,ox,oy),bl=proj(x3-e,h,0,ox,oy),br=proj(x3+e,h,0,ox,oy),mr=proj(x3+m,0,0,ox,oy),ml=proj(x3-m,0,0,ox,oy);
-      ctx.moveTo(tl.x,tl.y);ctx.lineTo(tr.x,tr.y);ctx.quadraticCurveTo(mr.x,mr.y,br.x,br.y);ctx.lineTo(bl.x,bl.y);ctx.quadraticCurveTo(ml.x,ml.y,tl.x,tl.y);
-    }
-    ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
-  }
-
-  function render(){
-    const eS=+$("eS").value,eC=+$("eC").value,eA=+$("eA").value,aC=+$("aC").value,lS=+$("lS").value,lC=+$("lC").value,lA=+$("lA").value;
-    $("bEA").style.display=eC!==0?"block":"none";$("bLA").style.display=lC!==0?"block":"none";
-    $("oES").textContent=fD(eS);$("oEC").textContent=fD(eC);$("oEA").textContent=eA+"°";$("oAC").textContent=fD(aC);
-    $("oLS").textContent=fD(lS);$("oLC").textContent=fD(lC);$("oLA").textContent=lA+"°";
-    const m1A=eA,m2A=eA+90>180?eA-90:eA+90;
+    const m1A=eA, m2A=eA+90>180?eA-90:eA+90;
     $("m1").textContent=`● المحور الأول (${m1A}°): ${fD(pwr(m1A,eS,eC,eA))}`;
     $("m2").textContent=`● المحور الثاني (${m2A}°): ${fD(pwr(m2A,eS,eC,eA))}`;
+
     const cond=eC!==0?"استكماتزم":eS<0?"قصر نظر":eS>0?"بعد نظر":"إبصار سوي";
     $("rxLbl").textContent=`درجة العين الحالية (${cond}):`;
     $("rxVal").textContent=eC!==0?`${fN(eS)} / ${fN(eC)} × ${eA}°`:`${fN(eS)} DS`;
 
-    ctx.clearRect(0,0,cv.width,cv.height);
-    const ox=435,oy=200,r=118,tX=235,hasL=(lS!==0||lC!==0);
-    drawSphere(r,ox,oy);
-    const pt=drawParts(r,aC,ox,oy);
-    if(hasL)drawTrial(tX,lS+lC/2,ox,oy);
+    const hasL=(lS!==0||lC!==0);
+    if(eyeGroup){
+      eyeGroup.rotation.y=rotY;
+      eyeGroup.rotation.x=rotX;
+    }
+    if(lensMesh){
+      lensMesh.scale.x=0.35 + aC*0.045;
+    }
+    if(trialMesh){
+      trialMesh.visible=hasL;
+      const lpAvg=lS+lC/2;
+      trialMesh.scale.x=Math.max(0.4, 1 + Math.abs(lpAvg)*0.12);
+    }
+    if(renderer && scene && camera){
+      renderer.render(scene,camera);
+    }
 
-    [{a:m1A,col:"#0284c7",z:-10},{a:m2A,col:"#e11d48",z:10}].forEach(b=>{
-      const lp=pwr(b.a,lS,lC,lA),focX=(-r+2)+((-pwr(b.a,eS,eC,eA))+aC+lp)*14;
-      const h0=26,h1=hasL?Math.max(10,Math.min(38,h0-lp*1.4)):h0,h2=h1*.82;
-      const sT=proj(350,-h0,b.z,ox,oy),tT=proj(tX,-h0,b.z,ox,oy),cT=proj(pt.cX,-h1,b.z*.7,ox,oy),lT=proj(pt.lX,-h2,b.z*.5,ox,oy);
-      const sB=proj(350,h0,b.z,ox,oy),tB=proj(tX,h0,b.z,ox,oy),cB=proj(pt.cX,h1,b.z*.7,ox,oy),lB=proj(pt.lX,h2,b.z*.5,ox,oy);
-      const fP=proj(focX,0,0,ox,oy);
+    // رسم الأشعة الدقيقة (تتوقف عند البؤرة دون خطوط بعدها)
+    rCtx.clearRect(0,0,rCanvas.width,rCanvas.height);
+    const w=rCanvas.width, h=rCanvas.height, cy=h*0.52;
+    const tiltFactor=Math.cos(rotY);
+    const trialX=w*0.24;
+    const cornX=w*0.55 + tiltFactor*26;
+    const lensX=w*0.61 + tiltFactor*22;
+    const retX=w*0.76 - tiltFactor*34;
 
-      ctx.beginPath();ctx.strokeStyle=b.col;ctx.lineWidth=2.1;
-      ctx.moveTo(sT.x,sT.y);ctx.lineTo(tT.x,tT.y);ctx.lineTo(cT.x,cT.y);ctx.lineTo(lT.x,lT.y);ctx.lineTo(fP.x,fP.y);
-      ctx.moveTo(sB.x,sB.y);ctx.lineTo(tB.x,tB.y);ctx.lineTo(cB.x,cB.y);ctx.lineTo(lB.x,lB.y);ctx.lineTo(fP.x,fP.y);
-      ctx.stroke();
+    // خط المحور البصري الخفيف
+    rCtx.save();
+    rCtx.strokeStyle="rgba(148,163,184,0.45)";
+    rCtx.setLineDash([5,5]);
+    rCtx.beginPath(); rCtx.moveTo(24,cy); rCtx.lineTo(w-24,cy); rCtx.stroke();
+    rCtx.restore();
 
-      ctx.beginPath();ctx.arc(fP.x,fP.y,4.5,0,Math.PI*2);ctx.fillStyle=b.col;ctx.fill();
+    [{a:m1A,col:"#0284c7",off:0},{a:m2A,col:"#e11d48",off:2}].forEach(b=>{
+      const lp=pwr(b.a,lS,lC,lA);
+      const focX=retX - ((-pwr(b.a,eS,eC,eA))+aC+lp)*13;
+      const h0=26, h1=hasL?Math.max(10,Math.min(38,h0-lp*1.3)):h0, h2=h1*0.8;
+
+      rCtx.beginPath();
+      rCtx.strokeStyle=b.col;
+      rCtx.lineWidth=2.1;
+
+      rCtx.moveTo(24,cy-h0+b.off);
+      rCtx.lineTo(trialX,cy-h0+b.off);
+      rCtx.lineTo(cornX,cy-h1+b.off);
+      rCtx.lineTo(lensX,cy-h2+b.off);
+      rCtx.lineTo(focX,cy);
+
+      rCtx.moveTo(24,cy+h0-b.off);
+      rCtx.lineTo(trialX,cy+h0-b.off);
+      rCtx.lineTo(cornX,cy+h1-b.off);
+      rCtx.lineTo(lensX,cy+h2-b.off);
+      rCtx.lineTo(focX,cy);
+      rCtx.stroke();
+
+      rCtx.beginPath();
+      rCtx.arc(focX,cy,4.5,0,Math.PI*2);
+      rCtx.fillStyle=b.col;
+      rCtx.fill();
     });
 
-    ctx.fillStyle="#334155";ctx.font="bold 12px sans-serif";
-    const cL=proj(pt.cX,-r-16,0,ox,oy),lL=proj(pt.lX,-r-16,0,ox,oy),rL=proj(-r,-r-12,0,ox,oy);
-    if(hasL){const trL=proj(tX,-r-16,0,ox,oy);ctx.fillText("العدسة التصحيحية",trL.x-36,trL.y)}
-    ctx.fillText("القرنية",cL.x-14,cL.y);ctx.fillText("العدسة",lL.x-14,lL.y);ctx.fillText("الشبكية",rL.x-16,rL.y);
+    rCtx.fillStyle="#334155";
+    rCtx.font="bold 12px sans-serif";
+    if(hasL) rCtx.fillText("العدسة التصحيحية",trialX-42,cy-78);
+    rCtx.fillText("القرنية",cornX-14,cy-82);
+    rCtx.fillText("العدسة",lensX-14,cy-96);
+    rCtx.fillText("الشبكية",retX+12,cy-72);
   }
 
-  function startD(x,y){dragging=true;lastX=x;lastY=y}
-  function moveD(x,y){if(!dragging)return;yaw+=(x-lastX)*.012;pitch=Math.max(-.85,Math.min(.85,pitch+(y-lastY)*.01));lastX=x;lastY=y;render()}
-  cv.addEventListener("mousedown",e=>startD(e.clientX,e.clientY));
-  window.addEventListener("mousemove",e=>moveD(e.clientX,e.clientY));
-  window.addEventListener("mouseup",()=>dragging=false);
-  cv.addEventListener("touchstart",e=>{if(e.touches.length===1)startD(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
-  cv.addEventListener("touchmove",e=>{if(e.touches.length===1){e.preventDefault();moveD(e.touches[0].clientX,e.touches[0].clientY)}},{passive:false});
-  window.addEventListener("touchend",()=>dragging=false);
-  $("resetViewBtn").addEventListener("click",()=>{yaw=.28;pitch=.14;render()});
-  ["eS","eC","eA","aC","lS","lC","lA"].forEach(id=>$(id).addEventListener("input",render));
-  $("rst").addEventListener("click",()=>{["eS","eC","aC","lS","lC"].forEach(id=>$(id).value=0);$("eA").value=180;$("lA").value=180;render()});
-  render();
+  function setActiveChip(id){
+    ["viewSide","viewAngle","viewLeft","viewRight"].forEach(k=>$(k).classList.toggle("active",k===id));
+  }
+  $("viewSide").addEventListener("click",()=>{rotY=0;rotX=0;setActiveChip("viewSide");updateUI()});
+  $("viewAngle").addEventListener("click",()=>{rotY=0.45;rotX=0.22;setActiveChip("viewAngle");updateUI()});
+  $("viewLeft").addEventListener("click",()=>{rotY=-0.55;rotX=0.1;setActiveChip("viewLeft");updateUI()});
+  $("viewRight").addEventListener("click",()=>{rotY=0.55;rotX=0.1;setActiveChip("viewRight");updateUI()});
+
+  stage.addEventListener("pointerdown",e=>{dragging=true;lx=e.clientX;ly=e.clientY;stage.setPointerCapture(e.pointerId)});
+  stage.addEventListener("pointermove",e=>{
+    if(!dragging)return;
+    rotY=Math.max(-1.1,Math.min(1.1,rotY+(e.clientX-lx)*0.008));
+    rotX=Math.max(-0.7,Math.min(0.7,rotX+(e.clientY-ly)*0.008));
+    lx=e.clientX;ly=e.clientY;
+    setActiveChip("");
+    updateUI();
+  });
+  stage.addEventListener("pointerup",()=>dragging=false);
+  stage.addEventListener("pointercancel",()=>dragging=false);
+
+  window.addEventListener("resize",()=>{resizeCanvases();updateUI()});
+  ["eS","eC","eA","aC","lS","lC","lA"].forEach(id=>$(id).addEventListener("input",updateUI));
+  $("rst").addEventListener("click",()=>{
+    ["eS","eC","aC","lS","lC"].forEach(id=>$(id).value=0);
+    $("eA").value=180;$("lA").value=180;
+    updateUI();
+  });
+
+  initThree();
+  resizeCanvases();
+  updateUI();
 })();
 </script>
 </body>
